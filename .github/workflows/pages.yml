@@ -3,7 +3,16 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['src/**', 'public/**', 'results/**', 'index.html', 'package-lock.json', 'vite.config.ts', '.github/workflows/pages.yml']
+    paths:
+      [
+        'src/**',
+        'public/**',
+        'results/**',
+        'index.html',
+        'package-lock.json',
+        'vite.config.ts',
+        '.github/workflows/pages.yml',
+      ]
 permissions: {}
 concurrency: pages
 jobs:

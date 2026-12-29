@@ -11,7 +11,7 @@ function cell(value: string | number | null): string {
   return /[",;\n\r\t]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 }
 
-/** One row for the document itself, then one for each item. Only the document row has totals, so columns can be summed. */
+/** One row for the document, then one for each item. Only the document row has totals, so columns can be summed. */
 function rowsFor({ file, reading: r }: { file: string; reading: Reading }): (string | number | null)[][] {
   const about = [file, r.shop?.text ?? '', r.date?.iso ?? '', r.currency.code];
   const sums = [r.subtotal, r.discount, r.service, r.tax, r.rounding, r.total].map((m) => m?.value ?? null);

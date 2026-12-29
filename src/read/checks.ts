@@ -36,7 +36,11 @@ const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 const slack = (total: number) => (Number.isInteger(total) && Math.abs(total) >= 1000 ? 1.001 : 0.011);
 const same = (a: number, b: number) => Math.abs(a - b) <= slack(b);
 
-const show = (n: number) => n.toLocaleString('en-GB', { maximumFractionDigits: 2 });
+/** Whole amounts without cents, all others with two, for example 1,250 and 62.50. */
+export function showAmount(value: number): string {
+  const digits = Number.isInteger(value) ? 0 : 2;
+  return value.toLocaleString('en-GB', { minimumFractionDigits: digits, maximumFractionDigits: 2 });
+}
 
 function checkItems({ items, subtotal }: Figures): Check {
   const id = 'items';
@@ -45,8 +49,12 @@ function checkItems({ items, subtotal }: Figures): Check {
   const all = sum(items);
   const priced = sum(items.filter((v) => v > 0));
   if (same(all, subtotal) || same(priced, subtotal))
-    return { id, result: 'pass', says: `The items add up to the subtotal, ${show(subtotal)}.` };
-  return { id, result: 'fail', says: `The items add up to ${show(all)}, but the subtotal is ${show(subtotal)}.` };
+    return { id, result: 'pass', says: `The items add up to the subtotal, ${showAmount(subtotal)}.` };
+  return {
+    id,
+    result: 'fail',
+    says: `The items add up to ${showAmount(all)}, but the subtotal is ${showAmount(subtotal)}.`,
+  };
 }
 
 function checkTotal(f: Figures): Check {
@@ -62,12 +70,12 @@ function checkTotal(f: Figures): Check {
     return {
       id,
       result: 'pass',
-      says: `The ${from} plus tax and service minus discount is the total, ${show(f.total)}.`,
+      says: `The ${from} plus tax and service minus discount is the total, ${showAmount(f.total)}.`,
     };
   // Fits only when a printed tax or discount is left out. That may be how the shop prints it, or a wrong total.
   if (same(base - discount, f.total) || same(base + tax, f.total))
     return { id, result: 'unknown', says: `The ${from} is the total only if a printed tax or discount is left out.` };
-  const says = `The ${from}, tax, service and discount give ${show(base + tax - discount)}, not ${show(f.total)}.`;
+  const says = `The ${from}, tax, service and discount give ${showAmount(base + tax - discount)}, not ${showAmount(f.total)}.`;
   return { id, result: 'fail', says };
 }
 
@@ -76,8 +84,12 @@ function checkPaid({ paid, change, total }: Figures): Check {
   if (paid === null || total === null)
     return { id, result: 'unknown', says: 'The amount paid is not printed or was not found.' };
   const kept = paid - Math.abs(change ?? 0);
-  if (same(kept, total)) return { id, result: 'pass', says: `Paid minus change is the total, ${show(total)}.` };
-  return { id, result: 'fail', says: `Paid minus change is ${show(kept)}, but the total is ${show(total)}.` };
+  if (same(kept, total)) return { id, result: 'pass', says: `Paid minus change is the total, ${showAmount(total)}.` };
+  return {
+    id,
+    result: 'fail',
+    says: `Paid minus change is ${showAmount(kept)}, but the total is ${showAmount(total)}.`,
+  };
 }
 
 export const checkFigures = (figures: Figures): Check[] => [

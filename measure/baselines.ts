@@ -1,4 +1,4 @@
-// Two simple ways to find a total without any arithmetic, to compare with. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
+// Two simple ways to find a total without arithmetic, to compare with. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 import { toRows, totalClaims } from '../src/read/extract.ts';
 import type { Word } from '../src/read/types.ts';
 

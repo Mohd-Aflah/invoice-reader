@@ -1,0 +1,424 @@
+/* Invoice Reader. Copyright (c) 2026 Mohammed Aflah. Styled after an accountant's green ruled ledger paper. */
+:root {
+  --page: #e4eee6;
+  --rule: #b3cdb9;
+  --column: #d49a94;
+  --sheet: #fbfdfb;
+  --green: #0f5c4a;
+  --ink: #1a2a33;
+  --soft: #4c5f61;
+  --red: #b0251d;
+  --amber: #7a5200;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font:
+    1rem/1.5 'Libre Franklin',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header,
+main,
+footer {
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 2rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1rem;
+}
+h1 {
+  margin: 0;
+  color: var(--green);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+header p {
+  flex: 1 1 24rem;
+  max-width: 48rem;
+  margin: 0;
+}
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+h3 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1rem;
+}
+a {
+  color: var(--green);
+}
+button {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--green);
+  border-radius: 3px;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  background: #0a4437;
+}
+button.second {
+  background: transparent;
+  color: var(--green);
+}
+button.second:hover {
+  background: #d2e3d6;
+}
+button.plain,
+button.remove {
+  min-height: 2rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--green);
+}
+button.plain {
+  text-decoration: underline;
+}
+button.remove {
+  width: 2rem;
+  color: var(--soft);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+:focus-visible {
+  outline: 3px solid #d08a00;
+  outline-offset: 1px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th {
+  color: var(--soft);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+}
+caption {
+  font-weight: 600;
+  text-align: left;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.note {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.problem {
+  margin: 0.25rem 0;
+  color: var(--red);
+}
+
+/* The desk */
+.desk {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr) minmax(0, 26rem);
+  align-items: start;
+  border-top: 3px double var(--green);
+  border-bottom: 3px double var(--green);
+  background: var(--sheet);
+}
+.desk.empty {
+  display: block;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+.desk > section,
+.desk > .wait {
+  padding: 1rem;
+}
+.wait {
+  grid-column: 2 / -1;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.tray .actions button {
+  padding: 0 0.75rem;
+}
+
+/* Queue, ruled like a day book */
+.queue {
+  margin-bottom: 0.75rem;
+}
+.queue th:nth-child(2),
+.queue td:nth-child(2) {
+  text-align: right;
+}
+.queue tr {
+  border-bottom: 1px solid var(--rule);
+}
+.queue .current {
+  background: #dcebdf;
+}
+.open {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.375rem 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.open:hover {
+  background: none;
+  text-decoration: underline;
+}
+.standing {
+  display: block;
+  color: var(--soft);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.standing.adds-up,
+.standing.approved {
+  color: var(--green);
+}
+.standing.needs-a-look,
+.standing.could-not-be-read {
+  color: var(--red);
+}
+
+/* The document */
+.document {
+  border-inline: 1px solid var(--column);
+}
+.paper {
+  max-height: 74vh;
+  overflow: auto;
+  background: #c9d6cc;
+}
+.sheet {
+  position: relative;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+.sheet img {
+  display: block;
+  width: 100%;
+}
+.word,
+.mark {
+  position: absolute;
+}
+.word {
+  border-bottom: 1px solid rgb(15 92 74 / 45%);
+  pointer-events: none;
+}
+.mark {
+  min-height: 0;
+  padding: 0;
+  border: 2px solid var(--green);
+  border-radius: 2px;
+  background: rgb(15 92 74 / 10%);
+}
+.mark:hover {
+  background: rgb(15 92 74 / 25%);
+}
+.mark.active {
+  border-color: var(--red);
+  background: rgb(176 37 29 / 14%);
+}
+
+/* The fields, ruled like a ledger page */
+.entry {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.entry label {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+.entry input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0 0.375rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+.entry input:hover {
+  background: #eef5ef;
+}
+.entry input[aria-invalid='true'] {
+  border-bottom: 2px solid var(--red);
+}
+.about {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+.about .entry:first-child {
+  grid-column: 1 / -1;
+}
+.amount input {
+  text-align: right;
+}
+.items th:nth-child(2) {
+  text-align: right;
+}
+.items td {
+  padding: 0;
+}
+.items td:nth-child(2) {
+  width: 8rem;
+  border-left: 1px solid var(--column);
+}
+.items td:nth-child(3) {
+  width: 2rem;
+}
+.sums {
+  margin-top: 0.75rem;
+  padding-right: 2rem;
+}
+.sums .entry {
+  grid-template-columns: 1fr 8rem;
+  align-items: center;
+}
+.sums .entry input {
+  border-left: 1px solid var(--column);
+}
+.sums .problem {
+  grid-column: 1 / -1;
+}
+.sums .total label {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.sums .total input {
+  border-top: 1px solid var(--ink);
+  border-bottom: 3px double var(--ink);
+  font-weight: 800;
+}
+summary {
+  padding: 0.375rem 0;
+  color: var(--green);
+  cursor: pointer;
+}
+.checks {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.checks li {
+  padding: 0.375rem 0 0.375rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  border-left: 4px solid var(--rule);
+  font-size: 0.9375rem;
+}
+.checks .pass {
+  border-left-color: var(--green);
+}
+.checks .pass strong {
+  color: var(--green);
+}
+.checks .fail {
+  border-left-color: var(--red);
+}
+.checks .fail strong {
+  color: var(--red);
+}
+.checks .ask {
+  border-left-color: #d08a00;
+}
+.checks .ask strong {
+  color: var(--amber);
+}
+
+/* What has been approved */
+.export {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--rule);
+}
+.export table {
+  max-width: 34rem;
+  margin-bottom: 1rem;
+}
+.export td,
+.export th {
+  padding: 0.375rem 0.5rem 0.375rem 0;
+}
+.export td,
+.export thead th:nth-child(n + 2) {
+  text-align: right;
+}
+.export .double {
+  border-top: 1px solid var(--ink);
+  border-bottom: 3px double var(--ink);
+  font-weight: 800;
+}
+footer {
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+  font-size: 0.9375rem;
+}
+footer p {
+  max-width: 48rem;
+  margin: 0.5rem 0 0;
+  color: var(--soft);
+}
+@media (width < 70rem) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .tray,
+  .wait {
+    grid-column: 1 / -1;
+  }
+}
+@media (width < 45rem) {
+  header,
+  footer,
+  .desk.empty {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+  main {
+    padding: 0;
+  }
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .document {
+    border-inline: 0;
+  }
+  .paper {
+    max-height: 60vh;
+  }
+}
