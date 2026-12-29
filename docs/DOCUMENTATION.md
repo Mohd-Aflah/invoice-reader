@@ -8,7 +8,7 @@
 | `src/read/paper.ts`, `picture.ts` | Finds the paper and prepares it for OCR |
 | `src/read/lines.ts`, `amounts.ts`, `labels.ts` | Lines, numbers, dates, labels and currencies |
 | `src/read/extract.ts` | Turns words into a reading |
-| `src/read/checks.ts` | The checks, and when a person may be skipped |
+| `src/read/checks.ts` | The checks, and when a document may be approved unseen |
 | `src/read/read.ts` | The first and second look at a picture |
 | `src/read/csv.ts` | The export |
 | `src/page/` | The React page |
@@ -34,7 +34,7 @@ A document "adds up" when the total or paid check agrees and no sum disagrees. I
 
 ## How it was measured
 
-The rules were written with the training receipts of CORD only: the labels of all 800, and up to 100 pictures from one of its files. The 100 test receipts were not opened until the rules were fixed. They were then read once, on GitHub, in three parts. The measuring workflow does not start when the rules change, so the rules cannot drift towards the test receipts.
+The rules were written with the training receipts of CORD only: the labels of all 800, and up to 100 pictures from one of its files. The 100 test receipts were not opened until the rules were fixed. They were then read once, on GitHub, in three parts, and no rule was changed afterwards. The measuring workflow only starts by hand.
 
 Two simple methods are measured beside it. One takes the amount with the strongest total label and never looks at the sums. The other takes the largest amount. The same rules were also run on the words that people typed in for the dataset, which shows how much is lost to OCR. Those typed words leave out headers and small print, so they are easier than a perfect OCR would be.
 
