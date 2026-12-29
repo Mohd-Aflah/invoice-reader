@@ -1,11 +1,8 @@
-# Reads the 100 test receipts of CORD in three parts and saves the result. It runs when this file changes, not when the
-# rules change, so that the rules cannot be tuned against the test receipts by accident.
+# Reads the 100 test receipts of CORD in three parts and saves the result on the same branch. It is started by hand,
+# because the test receipts should be read once for each fixed set of rules, and never used for tuning.
 name: Measure
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/measure.yml']
 permissions: {}
 concurrency: measure
 jobs:
@@ -37,8 +34,6 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 24

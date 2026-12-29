@@ -8,9 +8,10 @@ import { Fields, marksOf } from './Fields.tsx';
 import { openFile } from './open.ts';
 import { Paper } from './Paper.tsx';
 import { Queue } from './Queue.tsx';
+import { Results } from './Results.tsx';
 import { checksFor, isRead, newDoc, standingOf, type Doc, type ReadDoc } from './state.ts';
 
-const SAMPLES = ['bakery.jpg', 'burger-bar.jpg', 'office-supplies.pdf'];
+const SAMPLES = ['bakery.jpg', 'restaurant.webp', 'office-supplies.pdf'];
 const MAX_DOCS = 50;
 
 async function sampleFiles(): Promise<File[]> {
@@ -115,8 +116,8 @@ export function App() {
       <header>
         <h1>Invoice Reader</h1>
         <p>
-          Reads receipts and invoices, then checks the sums. If the sums agree you can move on. If they do not, it shows
-          you where to look. Files stay on this device.
+          Reads receipts and invoices, then checks the sums. When they agree, the reading is usually right. When they do
+          not, it shows you where to look. Files stay on this device.
         </p>
       </header>
       <main className={docs.length ? 'desk' : 'desk empty'}>
@@ -168,13 +169,14 @@ export function App() {
         )}
         {docs.length > 0 && <Export docs={docs} />}
       </main>
+      <Results />
       <footer>
         © 2026 Mohammed Aflah. <a href="mailto:support@aflah.xyz">support@aflah.xyz</a>{' '}
         <a href="https://github.com/Mohd-Aflah/invoice-reader">Code and method</a>
         <p>
           The two sample receipts are from <a href="https://github.com/clovaai/cord">CORD</a> by Park et al., 2019,
-          under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, saved again as JPEG. The sample
-          invoice is made up, with one wrong sum.
+          under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, saved in a smaller format. The
+          sample invoice is made up, with one wrong sum.
         </p>
       </footer>
     </div>

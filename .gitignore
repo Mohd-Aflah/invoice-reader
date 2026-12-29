@@ -3,3 +3,4 @@ dist/
 .cache/
 public/ocr/
 .env
+results/train.json

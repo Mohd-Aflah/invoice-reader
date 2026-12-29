@@ -75,7 +75,8 @@ function checkTotal(f: Figures): Check {
   // Fits only when a printed tax or discount is left out. That may be how the shop prints it, or a wrong total.
   if (same(base - discount, f.total) || same(base + tax, f.total))
     return { id, result: 'unknown', says: `The ${from} is the total only if a printed tax or discount is left out.` };
-  const says = `The ${from}, tax, service and discount give ${showAmount(base + tax - discount)}, not ${showAmount(f.total)}.`;
+  const made = showAmount(base + tax - discount);
+  const says = `The ${from}, tax, service and discount give ${made}, not ${showAmount(f.total)}.`;
   return { id, result: 'fail', says };
 }
 

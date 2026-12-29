@@ -64,7 +64,7 @@ export interface CurrencyTotal {
   total: number;
 }
 
-/** Amounts in different currencies are never added together. */
+/** Amounts in different currencies are never added together. The line without a code can only be counted. */
 export function totalsByCurrency(docs: Doc[]): CurrencyTotal[] {
   const totals = new Map<string, CurrencyTotal>();
   for (const { reading, approved } of docs) {

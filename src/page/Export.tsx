@@ -31,8 +31,8 @@ export function Export({ docs }: { docs: Doc[] }) {
                 <tr key={line.code}>
                   <th scope="row">{line.code || 'Not shown'}</th>
                   <td>{line.documents}</td>
-                  <td>{showAmount(line.tax)}</td>
-                  <td className="double">{showAmount(line.total)}</td>
+                  <td>{line.code && showAmount(line.tax)}</td>
+                  <td className="double">{line.code ? showAmount(line.total) : 'Fill in the currency'}</td>
                 </tr>
               ))}
             </tbody>

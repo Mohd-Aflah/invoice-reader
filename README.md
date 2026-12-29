@@ -1,6 +1,6 @@
 # Invoice Reader
 
-Reads photos, scans and PDFs of receipts and invoices, then checks the sums. When the sums agree, a person can move on. When they do not, it shows where to look. Everything runs in the browser, so documents never leave the device.
+Reads photos, scans and PDFs of receipts and invoices, then checks the sums. When the sums agree, the reading is usually right. When they do not, it shows where to look. Everything runs in the browser, so documents never leave the device.
 
 ![Invoice Reader screenshot](docs/screenshot.png)
 
@@ -31,7 +31,21 @@ Then open http://localhost:5173.
 
 ## Results
 
-The rules are fixed. The 100 test receipts have not been read yet, so there is no accuracy figure to report here.
+100 receipts from the CORD test split, read once on GitHub on 29 December 2026, after the rules were fixed. They are phone photos of Indonesian receipts. 95 of them have a labelled total. The range is where the true share probably lies (95%).
+
+| | From the photo | Likely range | Same rules on typed words | Likely range |
+|---|---|---|---|---|
+| Total is right | 39 of 95 | 32% to 51% | 91 of 95 | 90% to 98% |
+| Subtotal is right | 16 of 65 | 16% to 36% | 57 of 65 | 77% to 94% |
+| Tax is right | 11 of 41 | 16% to 42% | 39 of 41 | 84% to 99% |
+| Item prices found | 144 of 246 | 52% to 64% | 224 of 246 | 87% to 94% |
+| Marked as adding up | 28 of 95 | 21% to 39% | 73 of 95 | 67% to 84% |
+| **Adds up, but the total is wrong** | **3 of 28** | 4% to 27% | **0 of 73** | 0% to 5% |
+
+- **The sums do sort good readings from bad ones.** When they agreed, the total was right on 25 of 28. When they did not, it was right on 14 of 67.
+- **They are not a reason to stop looking, for photos like these.** 3 wrong totals would have slipped through. On two, the tax and total lines could not be read, so the subtotal was taken as the total. On one, the same digit was misread twice.
+- **The sums do not find more totals.** Taking the amount with the strongest total label, without any arithmetic, was right on 42 of 95 (35% to 54%). Taking the largest amount was right on 36 of 95 (29% to 48%). These gaps are too small to call a winner.
+- **OCR is the weak part, not the rules.** On words that people typed in for the dataset, the same rules got 91 of 95 totals, and none of the 73 that added up was wrong. Better OCR would help far more than better rules.
 
 ## Test it
 
@@ -60,6 +74,8 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Limits
 
+- On phone photos like the test receipts, most totals are misread, so a person has to look at about 7 in 10
+- About 1 in 10 documents that added up had a wrong total, and the true share could be as high as 27%
 - Measured on Indonesian receipts only. Invoices, and receipts from other countries, work in the samples and unit tests but were not measured
 - The sums help to choose the total, so a check that passes is strong evidence but not independent proof
 - Shop names and dates are blurred in the test receipts, so how well they are read is unknown
@@ -70,7 +86,7 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Credits
 
-- Receipts: [CORD](https://github.com/clovaai/cord) by Seunghyun Park, Seung Shin, Bado Lee, Junyeop Lee, Jaeheung Surh, Minjoon Seo and Hwalsuk Lee, "CORD: A Consolidated Receipt Dataset for Post-OCR Parsing", 2019, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Two training receipts are included as samples, saved again as JPEG. [Version used](https://huggingface.co/datasets/naver-clova-ix/cord-v2/tree/7f0115a4b758a71d6473b8d085751692da2fef98)
+- Receipts: [CORD](https://github.com/clovaai/cord) by Seunghyun Park, Seung Shin, Bado Lee, Junyeop Lee, Jaeheung Surh, Minjoon Seo and Hwalsuk Lee, "CORD: A Consolidated Receipt Dataset for Post-OCR Parsing", 2019, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Two training receipts are included as samples, saved in a smaller format. [Version used](https://huggingface.co/datasets/naver-clova-ix/cord-v2/tree/7f0115a4b758a71d6473b8d085751692da2fef98)
 - [Tesseract](https://github.com/tesseract-ocr/tesseract) and [Tesseract.js](https://github.com/naptha/tesseract.js), Apache 2.0
 - [PDF.js](https://mozilla.github.io/pdf.js/) by Mozilla, Apache 2.0
 - [React](https://react.dev) and [hyparquet](https://github.com/hyparam/hyparquet), MIT
