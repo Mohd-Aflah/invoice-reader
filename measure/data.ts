@@ -54,6 +54,6 @@ export async function loadReceipts(split: Split, from: number, to: number): Prom
   return rows.map((row, i) => ({
     id: from + i,
     png: (row.image as { bytes: Uint8Array }).bytes,
-    label: JSON.parse(new TextDecoder().decode(row.ground_truth as Uint8Array)) as Label,
+    label: JSON.parse(String(row.ground_truth)) as Label,
   }));
 }

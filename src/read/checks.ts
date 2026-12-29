@@ -2,13 +2,15 @@
 import type { MoneyField, Reading } from './types.ts';
 
 export type Result = 'pass' | 'fail' | 'unknown';
-export type CheckId = 'items' | 'total' | 'paid' | 'date' | 'copy';
+export type CheckId = 'items' | 'total' | 'paid' | 'date' | 'currency' | 'copy';
 
 export interface Check {
   id: CheckId;
   result: Result;
   /** What was compared, in plain words, with the numbers used. */
   says: string;
+  /** Something only a person can settle, so the document should not be approved unseen. */
+  ask?: true;
 }
 
 export type Figures = Record<MoneyField, number | null> & { items: number[] };
@@ -57,7 +59,11 @@ function checkTotal(f: Figures): Check {
   const [tax, discount] = [f.tax ?? 0, Math.abs(f.discount ?? 0)];
   const base = start + (f.service ?? 0) + (f.rounding ?? 0);
   if (same(base + tax - discount, f.total))
-    return { id, result: 'pass', says: `The ${from} plus tax and service minus discount is the total, ${show(f.total)}.` };
+    return {
+      id,
+      result: 'pass',
+      says: `The ${from} plus tax and service minus discount is the total, ${show(f.total)}.`,
+    };
   // Fits only when a printed tax or discount is left out. That may be how the shop prints it, or a wrong total.
   if (same(base - discount, f.total) || same(base + tax, f.total))
     return { id, result: 'unknown', says: `The ${from} is the total only if a printed tax or discount is left out.` };
@@ -86,8 +92,16 @@ function checkDate(date: Reading['date'], today: string): Check {
   if (date.iso > today) return { id, result: 'fail', says: `${date.iso} is in the future.` };
   if (Number(today.slice(0, 4)) - Number(date.iso.slice(0, 4)) > 20)
     return { id, result: 'fail', says: `${date.iso} is more than 20 years ago.` };
-  if (date.unsure) return { id, result: 'unknown', says: `Day and month could be swapped. Read as ${date.iso}.` };
+  if (date.unsure)
+    return { id, result: 'unknown', says: `Day and month could be swapped. Read as ${date.iso}.`, ask: true };
   return { id, result: 'pass', says: `${date.iso} is a possible date.` };
+}
+
+function checkCurrency({ code, unsure }: Reading['currency']): Check {
+  const id = 'currency';
+  if (!code) return { id, result: 'unknown', says: 'The document does not show its currency.' };
+  if (unsure) return { id, result: 'unknown', says: 'A $ alone could be US, Singapore or other dollars.', ask: true };
+  return { id, result: 'pass', says: `The amounts are in ${code}.` };
 }
 
 const plain = (shop: Reading['shop']) => shop?.text.toLowerCase().replace(/[^a-z0-9]/g, '') ?? '';
@@ -103,11 +117,14 @@ function checkCopy(reading: Reading, others: Reading[]): Check {
   // Two photos of one receipt rarely give the same shop text, so a different name does not rule out a copy.
   if (plain(shop) && alike.some((o) => plain(o.shop) === plain(shop)))
     return { id, result: 'fail', says: 'Another document here has the same shop, date and total.' };
-  return { id, result: 'unknown', says: 'Another document has the same date and total. Check whether it is a copy.' };
+  const says = 'Another document has the same date and total. Check whether it is a copy.';
+  return { id, result: 'unknown', says, ask: true };
 }
 
 export function runChecks(reading: Reading, others: Reading[], today: string): Check[] {
-  return [...checkFigures(figuresOf(reading)), checkDate(reading.date, today), checkCopy(reading, others)];
+  const { date, currency } = reading;
+  const about = [checkDate(date, today), checkCurrency(currency), checkCopy(reading, others)];
+  return [...checkFigures(figuresOf(reading)), ...about];
 }
 
 /** The rule being measured: the total is confirmed by at least one sum, and no sum contradicts it. */
@@ -115,3 +132,7 @@ export function addsUp(checks: Check[]): boolean {
   const sums = checks.filter((c) => c.id === 'items' || c.id === 'total' || c.id === 'paid');
   return sums.some((c) => c.id !== 'items' && c.result === 'pass') && sums.every((c) => c.result !== 'fail');
 }
+
+/** Whether a document may be approved without a person looking at it first. */
+export const canSkipReview = (checks: Check[]) =>
+  addsUp(checks) && checks.every((check) => check.result !== 'fail' && !check.ask);

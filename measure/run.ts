@@ -17,7 +17,8 @@ const RECEIPTS = 100;
 function options(): { split: Split; part: number; parts: number } {
   const [split, part, parts] = process.argv.slice(2);
   const whole = /^\d$/.test(part ?? '') && /^[1-9]$/.test(parts ?? '') && Number(part) < Number(parts);
-  if (!Object.hasOwn(SPLITS, split ?? '') || !whole) throw new Error('Usage: node measure/run.ts test|train PART PARTS');
+  if (!Object.hasOwn(SPLITS, split ?? '') || !whole)
+    throw new Error('Usage: node measure/run.ts test|train PART PARTS');
   return { split: split as Split, part: Number(part), parts: Number(parts) };
 }
 

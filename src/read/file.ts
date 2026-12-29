@@ -55,6 +55,7 @@ export function kindOf(bytes: Uint8Array): Kind {
     throw new ReadError('This is not a JPEG, PNG, WebP or PDF file.');
   const size = pictureSize(bytes);
   if (!size || !size[0] || !size[1]) throw new ReadError(DAMAGED);
-  if (size[0] * size[1] > MAX_PIXELS) throw new ReadError('This picture has over 60 million pixels. Use a smaller one.');
+  if (size[0] * size[1] > MAX_PIXELS)
+    throw new ReadError('This picture has over 60 million pixels. Use a smaller one.');
   return 'picture';
 }

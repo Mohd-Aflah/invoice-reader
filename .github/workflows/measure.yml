@@ -1,0 +1,58 @@
+# Reads the 100 test receipts of CORD in three parts and saves the result. It runs when this file changes, not when the
+# rules change, so that the rules cannot be tuned against the test receipts by accident.
+name: Measure
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/measure.yml']
+permissions: {}
+concurrency: measure
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        part: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: node measure/run.ts test ${{ matrix.part }} 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: .cache/parts
+          include-hidden-files: true
+          if-no-files-found: error
+  save:
+    needs: read
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: .cache/parts
+          merge-multiple: true
+      - run: node measure/combine.ts test
+      - run: |
+          git config user.name "Mohammed Aflah"
+          git config user.email "mohdaflah77@gmail.com"
+          git add results
+          git commit -m "Save the result for the 100 test receipts"
+          git pull --rebase
+          git push

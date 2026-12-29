@@ -90,8 +90,14 @@ function report(rows: Row[], pick: (row: Row) => Found): Report {
     noTotal: known.filter((row) => pick(row).total === null).length,
     subtotal: field('subtotal'),
     tax: field('tax'),
-    pricesFound: share(inBoth, add((row) => row.truth.prices.length)),
-    pricesRight: share(inBoth, add((row) => pick(row).prices.length)),
+    pricesFound: share(
+      inBoth,
+      add((row) => row.truth.prices.length),
+    ),
+    pricesRight: share(
+      inBoth,
+      add((row) => pick(row).prices.length),
+    ),
     addsUp: share(trusted.length, known.length),
     addsUpButWrong: share(trusted.filter((r) => !right(r)).length, trusted.length),
     addsUpAndRight: share(trusted.filter(right).length, trusted.length),

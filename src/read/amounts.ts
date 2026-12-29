@@ -23,7 +23,11 @@ function plainNumber(text: string): number | null {
 export function parseAmount(text: string): number | null {
   let rest = text.trim().replace(/^[@*:=~]+|[*:=~]+$/g, '');
   const negative = /^\(.*\)$/.test(rest) || /^-|^(?:rp|[$€£₹])\.?\s*-|\d-$/i.test(rest);
-  rest = rest.replace(/[()\s]/g, '').replace(/^-/, '').replace(CURRENCY, '').replace(/^-/, '');
+  rest = rest
+    .replace(/[()\s]/g, '')
+    .replace(/^-/, '')
+    .replace(CURRENCY, '')
+    .replace(/^-/, '');
   rest = repairDigits(rest.replace(/[.,]?-$/, '').replace(/[.,]$/, ''));
   const value = plainNumber(rest);
   return value === null ? null : negative && value ? -value : value;

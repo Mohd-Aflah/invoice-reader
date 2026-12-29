@@ -146,7 +146,16 @@ function choose(rows: Row[], items: Item[]): Choice {
     for (const base of [...bases.filter((b) => b.row !== total.row), null]) {
       for (const tax of taxes) {
         for (const paid of withSum(payments.filter((p) => p.row !== total.row))) {
-          const choice = { subtotal: base?.money ?? null, discount, service, tax, rounding, total: total.money, paid, change };
+          const choice = {
+            subtotal: base?.money ?? null,
+            discount,
+            service,
+            tax,
+            rounding,
+            total: total.money,
+            paid,
+            change,
+          };
           const labelled = base?.row?.role === 'subtotal' ? 0.5 : 0;
           const result = score(choice, total.strength + labelled, items);
           if (result > points) [best, points] = [choice, result];

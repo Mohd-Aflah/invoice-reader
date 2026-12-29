@@ -72,7 +72,9 @@ function belongTogether(left: Word, right: Word): boolean {
   if (right.x0 - left.x1 > height(left) * 1.2) return false;
   if (/^%/.test(right.text)) return /\d$/.test(left.text);
   if (/^(?:rp\.?|idr|[$€£₹]|-)$/i.test(left.text)) return /^-?\d/.test(right.text);
-  return /\d[.,]$/.test(left.text) ? /^\d{2,3}\b/.test(right.text) : /\d$/.test(left.text) && /^[.,]\d/.test(right.text);
+  return /\d[.,]$/.test(left.text)
+    ? /^\d{2,3}\b/.test(right.text)
+    : /\d$/.test(left.text) && /^[.,]\d/.test(right.text);
 }
 
 /** Splits a line into its amounts, from left to right, and the words around them. */

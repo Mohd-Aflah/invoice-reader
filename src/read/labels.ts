@@ -44,8 +44,10 @@ export function roleOf(text: string): Role | null {
   const phrase = PHRASES.find(([pattern]) => pattern.test(clean));
   if (phrase) return phrase[1];
   const words = clean.split(' ');
-  const fits = ([, list]: [Role, string]) => list.split(' ').some((known) => words.some((w) => almostSame(w, known)));
-  return WORDS.find(fits)?.[0] ?? null;
+  const find = (alike: (a: string, b: string) => boolean) =>
+    WORDS.find(([, list]) => list.split(' ').some((known) => words.some((word) => alike(word, known))))?.[0];
+  // Exact words first, because "service charge" is only one letter away from "change".
+  return find((a, b) => a === b) ?? find(almostSame) ?? null;
 }
 
 /** How strongly a total line claims to be the final one. */

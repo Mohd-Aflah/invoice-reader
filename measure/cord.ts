@@ -24,7 +24,10 @@ export interface Label {
 export function truthNumber(value: unknown): number | null {
   const text = Array.isArray(value) ? value[0] : value;
   if (typeof text !== 'string') return null;
-  const digits = /\d[\d.,\s]*/.exec(text)?.[0].replace(/\s/g, '').replace(/[.,]+$/, '');
+  const digits = /\d[\d.,\s]*/
+    .exec(text)?.[0]
+    .replace(/\s/g, '')
+    .replace(/[.,]+$/, '');
   if (!digits) return null;
   const [, whole, cents = '0'] = /^(.*?)(?:[.,](\d{1,2}))?$/.exec(digits)!;
   return Number(`${whole.replace(/[.,]/g, '')}.${cents}`);
@@ -56,4 +59,3 @@ export function labelledWords(label: Label): Word[] {
     })),
   );
 }
-
