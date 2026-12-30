@@ -32,7 +32,7 @@ function useReader(docs: Doc[], update: (id: number, changes: Partial<Doc>) => v
     if (!next || busy.current) return;
     busy.current = true;
     update(next.id, { status: 'reading' });
-    openFile(next.file)
+    void openFile(next.file)
       .then((opened) => ({ ...opened, status: 'ready' as const }))
       .catch((error: unknown) => ({
         status: 'failed' as const,
