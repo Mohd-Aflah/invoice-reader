@@ -30,7 +30,7 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/" aria-current="page">Run it</a><a href="../checks/">Numbers and checks</a><a href="../results/">Results</a><a href="../limits/">Privacy and limits</a></aside>
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/" aria-current="page">Run it</a><a href="../checks/">Numbers and checks</a><a href="../results/">Results</a><a href="../paper/">Research paper</a><a href="../limits/">Privacy and limits</a></aside>
 <article class="prose">
 <h1>Run it</h1>
 <p class="lead">Use it here or on your own computer.</p>
@@ -50,7 +50,7 @@ node measure/combine.ts test
 </code></pre>
 
 <h2 id="files">Files</h2>
-<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>src/read/file.ts</code></td><td>Checks what a file is and how large, before opening it</td></tr><tr><td><code>src/read/paper.ts</code>, <code>picture.ts</code></td><td>Finds the paper and prepares it for OCR</td></tr><tr><td><code>src/read/lines.ts</code>, <code>amounts.ts</code>, <code>labels.ts</code></td><td>Lines, numbers, dates, labels and currencies</td></tr><tr><td><code>src/read/extract.ts</code></td><td>Turns words into a reading</td></tr><tr><td><code>src/read/checks.ts</code></td><td>The checks, and when a document may be approved unseen</td></tr><tr><td><code>src/read/read.ts</code></td><td>The first and second look at a picture</td></tr><tr><td><code>src/read/csv.ts</code></td><td>The export</td></tr><tr><td><code>src/page/</code></td><td>The React page</td></tr><tr><td><code>site/</code></td><td>Menu, address and chapters of the site, and <code>build.mjs</code>, which writes the documentation pages</td></tr><tr><td><code>measure/</code></td><td>Reads the CORD receipts and scores the result</td></tr><tr><td><code>results/test.json</code></td><td>What was found on each test receipt</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>src/read/file.ts</code></td><td>Checks what a file is and how large, before opening it</td></tr><tr><td><code>src/read/paper.ts</code>, <code>picture.ts</code></td><td>Finds the paper and prepares it for OCR</td></tr><tr><td><code>src/read/lines.ts</code>, <code>amounts.ts</code>, <code>labels.ts</code></td><td>Lines, numbers, dates, labels and currencies</td></tr><tr><td><code>src/read/extract.ts</code></td><td>Turns words into a reading</td></tr><tr><td><code>src/read/checks.ts</code></td><td>The checks, and when a document may be approved unseen</td></tr><tr><td><code>src/read/read.ts</code></td><td>The first and second look at a picture</td></tr><tr><td><code>src/read/csv.ts</code></td><td>The export</td></tr><tr><td><code>src/page/</code></td><td>The React page</td></tr><tr><td><code>site/</code></td><td>Menu, address and chapters of the site, and <code>build.mjs</code>, which writes the documentation pages</td></tr><tr><td><code>docs/PAPER.md</code></td><td>The research paper: question, method, data, results, limits and references</td></tr><tr><td><code>measure/</code></td><td>Reads the CORD receipts and scores the result</td></tr><tr><td><code>results/test.json</code></td><td>What was found on each test receipt</td></tr></tbody></table></div>
 
 <p class="next"><a href="../overview/">Back: Overview</a><a href="../checks/">Next: Numbers and checks</a></p>
 </article>

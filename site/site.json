@@ -17,6 +17,7 @@
     { "slug": "run", "title": "Run it", "lead": "Use it here or on your own computer.", "parts": [["README.md", "Run it"], ["README.md", "Test it"], ["docs/DOCUMENTATION.md", "Files"]] },
     { "slug": "checks", "title": "Numbers and checks", "lead": "How amounts are understood and what each check compares.", "parts": [["docs/DOCUMENTATION.md", "Numbers"], ["docs/DOCUMENTATION.md", "The checks"]] },
     { "slug": "results", "title": "Results", "lead": "100 receipts the rules had never seen, read once.", "parts": [["README.md", "Results"], ["docs/DOCUMENTATION.md", "How it was measured"]] },
+    { "slug": "paper", "title": "Research paper", "lead": "When may a receipt go through unseen? Arithmetic checks on OCR readings, measured on 100 photos.", "parts": [["docs/PAPER.md", null], ["docs/PAPER.md", "Abstract"], ["docs/PAPER.md", "Introduction"], ["docs/PAPER.md", "Related work"], ["docs/PAPER.md", "Data"], ["docs/PAPER.md", "Method"], ["docs/PAPER.md", "Experiments"], ["docs/PAPER.md", "Results"], ["docs/PAPER.md", "Discussion"], ["docs/PAPER.md", "Limits"], ["docs/PAPER.md", "Ethics and safe use"], ["docs/PAPER.md", "Reproducing this work"], ["docs/PAPER.md", "References"]] },
     { "slug": "limits", "title": "Privacy and limits", "lead": "What stays on your device, and what the reader gets wrong.", "parts": [["docs/DOCUMENTATION.md", "Privacy and safety"], ["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
   ]
 }

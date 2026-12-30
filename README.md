@@ -4,7 +4,7 @@ Reads photos, scans and PDFs of receipts and invoices, then checks the sums. Whe
 
 ![A receipt, its fields and the checks](docs/pictures/documents.png)
 
-**Live:** https://invoice.aflah.xyz/ · **Documentation:** https://invoice.aflah.xyz/documentation/
+**Live:** https://invoice.aflah.xyz/ · **Documentation:** https://invoice.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 | An invoice whose sums do not agree, dark theme | Measured on 100 receipts | Documentation in the site |
 |---|---|---|
@@ -97,6 +97,7 @@ There is no trained model of my own and no language model. The rules are ordinar
 | [Numbers and checks](https://invoice.aflah.xyz/documentation/checks/) | How amounts are understood and what each check compares. |
 | [Results](https://invoice.aflah.xyz/documentation/results/) | 100 receipts the rules had never seen, read once. |
 | [Privacy and limits](https://invoice.aflah.xyz/documentation/limits/) | What stays on your device, and what the reader gets wrong. |
+| [Research paper](https://invoice.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 

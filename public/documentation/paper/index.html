@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" style="--h:172">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research paper | Invoice Reader</title>
+<meta name="description" content="When may a receipt go through unseen? Arithmetic checks on OCR readings, measured on 100 photos.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://invoice.aflah.xyz/documentation/paper/">
+<meta property="og:title" content="Research paper | Invoice Reader"><meta property="og:description" content="When may a receipt go through unseen? Arithmetic checks on OCR readings, measured on 100 photos."><meta property="og:image" content="https://invoice.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> Invoice Reader</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> Invoice Reader</a>
+  <nav aria-label="Main">
+    <div><p>Work</p><a href="../../" data-for="documents"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></svg> Documents</a><a href="../../#approved" data-for="approved"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></svg> Approved</a></div>
+    <div><p>Proof</p><a href="../../#accuracy" data-for="accuracy"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg> Accuracy</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/invoice-reader"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>Files are read on this device. Nothing is uploaded, and nothing is kept when you close the page.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../run/">Run it</a><a href="../checks/">Numbers and checks</a><a href="../results/">Results</a><a href="../paper/" aria-current="page">Research paper</a><a href="../limits/">Privacy and limits</a></aside>
+<article class="prose">
+<h1>Research paper</h1>
+<p class="lead">When may a receipt go through unseen? Arithmetic checks on OCR readings, measured on 100 photos.</p>
+<p>Mohammed Aflah, 2026. Technical report, not peer reviewed.</p>
+
+<h2 id="abstract">Abstract</h2>
+<p>Programs that read receipts make mistakes, and most of them give no useful sign of when they do. A receipt carries its own test: the items make the subtotal, the subtotal and tax make the total, and the money paid minus the change is the total again. This report measures how well such sums separate good readings from bad ones. A reader made of fixed rules on top of the Tesseract OCR engine was written with training receipts only. It was then run once on the 100 test receipts of the CORD dataset, of which 95 have a labelled total. From the photos it got 39 of 95 totals right. When the sums agreed, the total was right in 25 of 28 cases; when they did not, in 14 of 67. So the sums sort readings well, but three wrong totals still passed. On words typed in by people, the same rules got 91 of 95 totals right, and none of the 73 that added up was wrong. The weak part is the OCR. The sums did not find more totals than a plain label rule. The work is an application of known parts with a careful measurement.</p>
+
+<h2 id="introduction">Introduction</h2>
+<p>Someone who enters receipts wants to know which readings can be trusted without a second look. The average accuracy of a reader does not answer that. What matters is a signal for each document, and how often that signal is wrong.</p>
+<p>This project uses arithmetic as the signal. It asks:</p>
+<ol>
+<li>How often is the total right when the printed sums agree, and how often when they do not?</li>
+<li>Does arithmetic also help to find the total, compared with two simple methods?</li>
+<li>How much of the error comes from the OCR and how much from the rules?</li>
+</ol>
+<p>The idea of checking sums is old bookkeeping practice. The contribution here is the measurement: the false pass rate is reported with its range, on test receipts that were not opened until the rules were fixed, next to two simple methods and next to the same rules on perfect words. All rows are published.</p>
+
+<h2 id="related-work">Related work</h2>
+<p>CORD is a set of Indonesian receipts with labelled fields [1]. The ICDAR 2019 competition on scanned receipts set tasks for text finding, reading and extraction of key fields [2]. FUNSD is a similar set for forms [3].</p>
+<p>Current methods learn the fields from data. LayoutLM adds the place of each word on the page to a language model [4], graph networks link neighbouring text boxes [5], and Donut goes from the picture to the fields without a separate OCR step [6]. These need training and a much larger program. The reader here has no trained model of its own. It takes the words from Tesseract [7] and applies ordinary rules, which fit in a web page.</p>
+<p>Letting a program answer only when it is sure enough is called selective classification [8]. It is judged by the error among accepted cases and by the share of cases accepted. The same two numbers are reported here, with the sums in place of a learned confidence.</p>
+
+<h2 id="data">Data</h2>
+<div class="scroll"><table><thead><tr><th></th><th>Value</th></tr></thead><tbody><tr><td>Set</td><td>CORD v2, phone photos of Indonesian receipts</td></tr><tr><td>Licence</td><td>CC BY 4.0</td></tr><tr><td>Used to write the rules</td><td>Labels of the 800 training receipts and up to 100 of their pictures</td></tr><tr><td>Test</td><td>The 100 receipts of the test split</td></tr><tr><td>With a labelled total</td><td>95</td></tr><tr><td>With a labelled subtotal</td><td>65</td></tr><tr><td>With a labelled tax</td><td>41</td></tr><tr><td>Labelled item prices</td><td>246</td></tr></tbody></table></div>
+<p>Shop names and dates are blurred in this dataset, so nothing can be said about reading them. The version of the dataset is fixed by its revision, and each file is checked by its SHA-256 hash.</p>
+<p>The printed amounts are turned into numbers by a separate, simpler function than the one under test, so that one mistake cannot hide in both.</p>
+
+<h2 id="method">Method</h2>
+<p><strong>Picture.</strong> The sheet of paper is found with a brightness threshold by Otsu&#39;s method [9] on a coarse grid. It is cut out, resized to a long side of 2,000 pixels (enlarged at most 2.5 times), and divided by the brightness nearby so that shadows fade.</p>
+<p><strong>Words to lines.</strong> The slope of the print is estimated by trying 65 slopes and keeping the one where the words fall most sharply into rows. A word joins the line whose last word is level with it.</p>
+<p><strong>Numbers.</strong> Three digits after a point or comma mean thousands, and one or two mean decimals. Letters that look like digits are repaired only in words that are mostly digits. An amount that is not clear is not used. A number is never changed to make a sum work.</p>
+<p><strong>Labels.</strong> Words such as &quot;total&quot;, &quot;tax&quot;, &quot;tunai&quot; and &quot;kembali&quot; give each line one of ten roles, in English and Indonesian. One wrong letter is allowed in words of five letters or more.</p>
+<p><strong>The checks.</strong></p>
+<pre><code>items:  sum of items = subtotal
+total:  subtotal (or items) + tax + service + rounding - discount = total
+paid:   paid - change = total
+</code></pre>
+<p>Each check gives pass, fail or unknown. Large whole amounts may differ by 1, other amounts by 0.01. If the total fits only when a printed tax or discount is left out, the answer is unknown.</p>
+<p><strong>Choosing the total.</strong> Every printed candidate for the total is tried with every candidate for the subtotal, the tax and the payment:</p>
+<pre><code>points = strength of the total&#39;s label (0 to 3)
+       + 0.5 if the subtotal has a subtotal label
+       + 2 for each check that passes
+       - 1 for each check that fails
+</code></pre>
+<p>The set with the most points is kept.</p>
+<p><strong>Adds up.</strong> A document adds up when the total check or the paid check passes and none of the three fails.</p>
+<p><strong>Second look.</strong> If the first reading does not add up, the page is straightened, resized to 1,250 pixels and read again. The second reading is kept only when it adds up.</p>
+
+<h2 id="experiments">Experiments</h2>
+<p>The test receipts were read once, on 29 December 2026, by a GitHub workflow that starts only by hand. No rule was changed afterwards.</p>
+<p>An amount is right when it equals the label to within 0.005. Ranges are 95% Wilson ranges [10].</p>
+<p>Two simple methods read the same words as the first look:</p>
+<ul>
+<li><strong>Strongest label.</strong> The amount with the strongest total label wins, and the lower line wins a tie. No arithmetic.</li>
+<li><strong>Largest amount.</strong> The largest number written like a price.</li>
+</ul>
+<p>In a second condition the rules get the words that people typed in for the dataset. This shows what is lost to OCR. Those typed words leave out headers and small print, so this condition is easier than a perfect OCR would be.</p>
+
+<h2 id="results">Results</h2>
+<div class="scroll"><table><thead><tr><th></th><th>From the photo</th><th>95% range</th><th>On typed words</th><th>95% range</th></tr></thead><tbody><tr><td>Total right</td><td>39 of 95</td><td>32 to 51%</td><td>91 of 95</td><td>90 to 98%</td></tr><tr><td>Subtotal right</td><td>16 of 65</td><td>16 to 36%</td><td>57 of 65</td><td>78 to 94%</td></tr><tr><td>Tax right</td><td>11 of 41</td><td>16 to 42%</td><td>39 of 41</td><td>84 to 99%</td></tr><tr><td>Item prices found</td><td>144 of 246</td><td>52 to 65%</td><td>224 of 246</td><td>87 to 94%</td></tr><tr><td>Found prices that are printed</td><td>144 of 214</td><td>61 to 73%</td><td>224 of 243</td><td>88 to 95%</td></tr><tr><td>Adds up</td><td>28 of 95</td><td>21 to 39%</td><td>73 of 95</td><td>67 to 84%</td></tr><tr><td>Adds up, but total wrong</td><td>3 of 28</td><td>4 to 27%</td><td>0 of 73</td><td>0 to 5%</td></tr><tr><td>Does not add up, but total right</td><td>14 of 67</td><td>13 to 32%</td><td>18 of 22</td><td>61 to 93%</td></tr></tbody></table></div>
+<p><span class="" style="display:block"><img src="../img/accuracy.png" alt="Measured on 100 receipts, as the site shows it" loading="lazy"></span></p>
+<p><strong>Simple methods, from the photo</strong></p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Total right</th><th>95% range</th></tr></thead><tbody><tr><td>This reader</td><td>39 of 95</td><td>32 to 51%</td></tr><tr><td>Strongest label</td><td>42 of 95</td><td>35 to 54%</td></tr><tr><td>Largest amount</td><td>36 of 95</td><td>29 to 48%</td></tr></tbody></table></div>
+<p>The reader was right alone on 3 receipts where the label rule was wrong, and the label rule was right alone on 6. The gaps are too small to call a winner.</p>
+<p><strong>The three wrong totals that passed</strong></p>
+<div class="scroll"><table><thead><tr><th>Receipt</th><th>Printed total</th><th>Read total</th><th>Cause</th></tr></thead><tbody><tr><td>27</td><td>61,600</td><td>56,000</td><td>Tax and total lines not read, so the subtotal was taken as the total</td></tr><tr><td>33</td><td>148,127</td><td>117,500</td><td>The same</td></tr><tr><td>65</td><td>13,000</td><td>13,600</td><td>The same digit misread in the item and in the total</td></tr></tbody></table></div>
+<p><strong>Second look.</strong> 80 of the 100 receipts were read twice. Among the 95 with a labelled total, the second look made 9 readings add up, and 2 of those totals were wrong. In 32 of 95 photos no total was found at all. The median time was one second for a receipt.</p>
+
+<h2 id="discussion">Discussion</h2>
+<p>The sums work as a signal. A total is right about nine times in ten when they agree and about two times in ten when they do not. On clean words the signal made no mistake in 73 cases.</p>
+<p>They do not work as a guarantee. The three false passes show two ways in which the test is blind. When the tax and the total are both unreadable, the items still add up to the subtotal, and the subtotal looks like a total. And when a receipt has one item, the item and the total are the same number, so the same misreading twice is no contradiction. A stricter rule, for example one that wants both the total check and the paid check, would remove some false passes and accept fewer documents. It was not tested, since the test receipts may be used only once.</p>
+<p>The sums also take part in choosing the total. A passing check is therefore strong evidence but not independent proof.</p>
+<p>The gap between 39 and 91 of 95 shows where the effort should go. Better rules could win at most a few totals; better OCR could win about fifty.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Only Indonesian receipts were measured. Invoices and receipts from other countries work in the samples and unit tests but were not measured.</li>
+<li>28 accepted readings are few. The true share of wrong totals among them could be as low as 4% or as high as 27%.</li>
+<li>No learned method was run for comparison.</li>
+<li>The rules know labels in English and Indonesian only.</li>
+<li>Handwriting, and photos turned on their side, are not handled.</li>
+<li>The reading of shop names and dates is not measured, because the dataset hides them.</li>
+<li>The effect of each rule, and of the second look, was not measured apart from the counts above.</li>
+</ul>
+
+<h2 id="ethics-and-safe-use">Ethics and safe use</h2>
+<p>Receipts can show where a person was, what they bought and part of a card number. The page therefore reads documents on the visitor&#39;s own device and sends nothing away. Its content policy lets it load only from its own address.</p>
+<p>The reader should not be used to pay or book amounts without a person looking. On photos like the test receipts, a person has to look at about seven in ten documents, and about one in ten of the rest will still be wrong. The page shows which check failed and with which numbers, so that a person can correct them.</p>
+<p>The receipts are from a public dataset in which names are blurred. The sample invoice and its company are made up.</p>
+
+<h2 id="reproducing-this-work">Reproducing this work</h2>
+<p>There is no training step. With Node.js 22.18 or newer:</p>
+<pre><code>npm ci
+npm test
+node measure/run.ts test 0 1
+node measure/combine.ts test
+</code></pre>
+<p>The measurement downloads 234 MB and writes <code>results/test.json</code>, which holds the printed values and the findings for every receipt. The versions of Tesseract.js, its language file and the parquet reader are pinned. The training receipts can be read in the same way with <code>train</code> in place of <code>test</code>. That result is not stored in the repository.</p>
+
+<h2 id="references">References</h2>
+<ol>
+<li>S. Park, S. Shin, B. Lee, J. Lee, J. Surh, M. Seo, H. Lee. CORD: A Consolidated Receipt Dataset for Post-OCR Parsing. Document Intelligence Workshop at NeurIPS, 2019. <a href="https://openreview.net/forum?id=SJl3z659UH">https://openreview.net/forum?id=SJl3z659UH</a></li>
+<li>Z. Huang, K. Chen, J. He, X. Bai, D. Karatzas, S. Lu, C. V. Jawahar. ICDAR2019 Competition on Scanned Receipt OCR and Information Extraction. ICDAR 2019, 1516-1520. <a href="https://doi.org/10.1109/ICDAR.2019.00244">https://doi.org/10.1109/ICDAR.2019.00244</a></li>
+<li>G. Jaume, H. K. Ekenel, J.-P. Thiran. FUNSD: A Dataset for Form Understanding in Noisy Scanned Documents. 2019. <a href="https://arxiv.org/abs/1905.13538">https://arxiv.org/abs/1905.13538</a></li>
+<li>Y. Xu, M. Li, L. Cui, S. Huang, F. Wei, M. Zhou. LayoutLM: Pre-training of Text and Layout for Document Image Understanding. KDD 2020, 1192-1200. <a href="https://doi.org/10.1145/3394486.3403172">https://doi.org/10.1145/3394486.3403172</a></li>
+<li>X. Liu, F. Gao, Q. Zhang, H. Zhao. Graph Convolution for Multimodal Information Extraction from Visually Rich Documents. 2019. <a href="https://arxiv.org/abs/1903.11279">https://arxiv.org/abs/1903.11279</a></li>
+<li>G. Kim, T. Hong, M. Yim et al. OCR-free Document Understanding Transformer. 2021. <a href="https://arxiv.org/abs/2111.15664">https://arxiv.org/abs/2111.15664</a></li>
+<li>R. Smith. An Overview of the Tesseract OCR Engine. ICDAR 2007, 629-633. <a href="https://doi.org/10.1109/ICDAR.2007.4376991">https://doi.org/10.1109/ICDAR.2007.4376991</a></li>
+<li>Y. Geifman, R. El-Yaniv. Selective Classification for Deep Neural Networks. 2017. <a href="https://arxiv.org/abs/1705.08500">https://arxiv.org/abs/1705.08500</a></li>
+<li>N. Otsu. A Threshold Selection Method from Gray-Level Histograms. IEEE Transactions on Systems, Man, and Cybernetics 9(1), 62-66, 1979. <a href="https://doi.org/10.1109/TSMC.1979.4310076">https://doi.org/10.1109/TSMC.1979.4310076</a></li>
+<li>E. B. Wilson. Probable Inference, the Law of Succession, and Statistical Inference. Journal of the American Statistical Association 22(158), 209-212, 1927. <a href="https://doi.org/10.1080/01621459.1927.10502953">https://doi.org/10.1080/01621459.1927.10502953</a></li>
+</ol>
+
+<p class="next"><a href="../results/">Back: Results</a><a href="../limits/">Next: Privacy and limits</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

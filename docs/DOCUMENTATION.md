@@ -13,6 +13,7 @@
 | `src/read/csv.ts` | The export |
 | `src/page/` | The React page |
 | `site/` | Menu, address and chapters of the site, and `build.mjs`, which writes the documentation pages |
+| `docs/PAPER.md` | The research paper: question, method, data, results, limits and references |
 | `measure/` | Reads the CORD receipts and scores the result |
 | `results/test.json` | What was found on each test receipt |
 
