@@ -4,6 +4,7 @@
   "url": "https://invoice.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/invoice-reader",
   "hue": 172,
+  "theme": "light",
   "note": "Files are read on this device. Nothing is uploaded, and nothing is kept when you close the page.",
   "packages": ".",
   "out": "public",
