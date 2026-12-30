@@ -10,10 +10,10 @@ const range = ({ range: [low, high] }: Share) => `${percent(low)} to ${percent(h
 function Tally({ title, some }: { title: string; some: Row[] }) {
   const right = some.filter((row) => row.photo.total === row.truth.total).length;
   return (
-    <div className="tally">
-      <h3>
+    <div className="panel">
+      <h2>
         {title}: {some.length}
-      </h3>
+      </h2>
       <div className="squares" aria-hidden="true">
         {some.map((row, i) => (
           <i key={row.id} className={i < right ? 'right' : 'wrong'} />
@@ -45,19 +45,22 @@ export function Results() {
   const { photo, typed, label, largest, withTotal } = summary;
   const known = rows.filter((row) => row.truth.total !== null);
   return (
-    <section className="results" aria-labelledby="measured">
-      <h2 id="measured">How far can you trust the sums?</h2>
-      <p>
-        They help, but a person should still look. The rules were fixed, then {summary.receipts} Indonesian receipts
-        they had never seen were read once from phone photos. {withTotal} have a known total. The sums agreed on{' '}
-        {photo.addsUp.count} of those, and {photo.addsUpButWrong.count} of the {photo.addsUp.count} still had a wrong
-        total. With so few receipts, the true share of wrong ones could be anywhere from {range(photo.addsUpButWrong)}.
-      </p>
-      <div className="tallies">
+    <section data-view="accuracy" className="stack">
+      <header className="head">
+        <h1>How far can you trust the sums?</h1>
+        <p>
+          They help, but a person should still look. The rules were fixed, then {summary.receipts} Indonesian receipts
+          they had never seen were read once from phone photos. {withTotal} have a known total. The sums agreed on{' '}
+          {photo.addsUp.count} of those, and {photo.addsUpButWrong.count} of the {photo.addsUp.count} still had a wrong
+          total. With so few receipts, the true share of wrong ones could be anywhere from {range(photo.addsUpButWrong)}
+          .
+        </p>
+      </header>
+      <div className="cols">
         <Tally title="Adds up" some={known.filter((row) => row.photo.addsUp)} />
         <Tally title="Needs a look" some={known.filter((row) => !row.photo.addsUp)} />
       </div>
-      <div className="scroll">
+      <div className="panel scroll">
         <table>
           <thead>
             <tr>
@@ -77,13 +80,13 @@ export function Results() {
           </tbody>
         </table>
       </div>
-      <p>
+      <p className="text">
         The sums sort good readings from bad ones, but they do not find more totals. Without them, taking the amount
         with the strongest total label is right on {label.count} of {label.of} ({range(label)}), and taking the largest
         amount on {largest.count} ({range(largest)}). On typed words the same rules do well, so better OCR would help
         most.
       </p>
-      <p className="note">
+      <p className="text quiet small">
         The second figure in each cell is the likely range (95%). Typed words come with the dataset and have no reading
         mistakes, so the gap between the columns shows what OCR loses. Invoices and other countries were not measured.
       </p>

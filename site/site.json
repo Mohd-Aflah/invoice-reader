@@ -1,0 +1,22 @@
+{
+  "name": "Invoice Reader",
+  "description": "Reads receipts and invoices in your browser, checks the arithmetic, and shows which ones need a person. Accuracy measured on 100 real receipts.",
+  "url": "https://invoice.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/invoice-reader",
+  "hue": 172,
+  "note": "Files are read on this device. Nothing is uploaded, and nothing is kept when you close the page.",
+  "packages": ".",
+  "out": "public",
+  "index": "index.html",
+  "nav": [
+    { "name": "Work", "items": [{ "label": "Documents", "icon": "receipt", "view": "documents" }, { "label": "Approved", "icon": "check", "view": "approved" }] },
+    { "name": "Proof", "items": [{ "label": "Accuracy", "icon": "target", "view": "accuracy" }] }
+  ],
+  "docs": [
+    { "slug": "overview", "title": "Overview", "lead": "What it reads, what it checks, and the five steps from a photo to checked fields.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
+    { "slug": "run", "title": "Run it", "lead": "Use it here or on your own computer.", "parts": [["README.md", "Run it"], ["README.md", "Test it"], ["docs/DOCUMENTATION.md", "Files"]] },
+    { "slug": "checks", "title": "Numbers and checks", "lead": "How amounts are understood and what each check compares.", "parts": [["docs/DOCUMENTATION.md", "Numbers"], ["docs/DOCUMENTATION.md", "The checks"]] },
+    { "slug": "results", "title": "Results", "lead": "100 receipts the rules had never seen, read once.", "parts": [["README.md", "Results"], ["docs/DOCUMENTATION.md", "How it was measured"]] },
+    { "slug": "limits", "title": "Privacy and limits", "lead": "What stays on your device, and what the reader gets wrong.", "parts": [["docs/DOCUMENTATION.md", "Privacy and safety"], ["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
+  ]
+}

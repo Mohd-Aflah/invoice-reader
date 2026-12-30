@@ -13,10 +13,13 @@ function save(docs: Doc[]) {
 export function Export({ docs }: { docs: Doc[] }) {
   const totals = totalsByCurrency(docs);
   return (
-    <section className="export" aria-labelledby="approved">
-      <h2 id="approved">Approved</h2>
+    <section data-view="approved" className="stack">
+      <header className="head">
+        <h1>Approved</h1>
+        <p>Documents you have approved, added up for each currency. Nothing is saved when you close this page.</p>
+      </header>
       {totals.length ? (
-        <>
+        <div className="panel stack">
           <table>
             <thead>
               <tr>
@@ -32,19 +35,23 @@ export function Export({ docs }: { docs: Doc[] }) {
                   <th scope="row">{line.code || 'Not shown'}</th>
                   <td>{line.documents}</td>
                   <td>{line.code && showAmount(line.tax)}</td>
-                  <td className="double">{line.code ? showAmount(line.total) : 'Fill in the currency'}</td>
+                  <td className="sum">{line.code ? showAmount(line.total) : 'Fill in the currency'}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <button type="button" onClick={() => save(docs)}>
-            Download CSV
-          </button>
-        </>
+          <div>
+            <button type="button" className="main" onClick={() => save(docs)}>
+              Download CSV
+            </button>
+          </div>
+        </div>
       ) : (
-        <p>Nothing yet. Approved documents are totalled here, one line for each currency.</p>
+        <p className="note">
+          Nothing is approved yet. Open a document under <a href="#documents">Documents</a>, look at its checks and
+          approve it.
+        </p>
       )}
-      <p className="note">Nothing is saved when you close this page.</p>
     </section>
   );
 }

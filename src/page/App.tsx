@@ -56,13 +56,17 @@ function Review({ doc, docs, update }: { doc: ReadDoc; docs: Doc[]; update: (cha
   const change = (reading: Reading) => update({ reading, approved: false });
   return (
     <>
-      <section className="document" aria-label="Document">
+      <section className="document panel" aria-label="Document">
         <Paper doc={doc} marks={marks} active={active} choose={choose} />
-        <p className="note">{doc.how} Choose a frame to find its field.</p>
+        <p className="hint">{doc.how} Choose a frame to find its field.</p>
       </section>
-      <section className="fields" aria-label="Fields">
+      <section className="fields panel" aria-label="Fields">
         <Fields reading={doc.reading} checks={checks} change={change} focus={setActive} />
-        <button type="button" onClick={() => update({ approved: !doc.approved })}>
+        <button
+          type="button"
+          className={doc.approved ? '' : 'main'}
+          onClick={() => update({ approved: !doc.approved })}
+        >
           {doc.approved ? 'Take back approval' : 'Approve'}
         </button>
       </section>
@@ -96,9 +100,21 @@ export function App() {
     setDocs(rest);
     if (id === currentId) setCurrentId(rest[0]?.id);
   };
+  const clear = () => {
+    for (const doc of docs) if (doc.picture) URL.revokeObjectURL(doc.picture);
+    setDocs([]);
+    setCurrentId(undefined);
+  };
   const trySamples = () => {
     sampleFiles().then(add, (error: Error) => setNotice(error.message));
   };
+  // The page opens with the samples, so a visitor sees the reader work at once.
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    trySamples();
+  });
 
   const current = docs.find((doc) => doc.id === currentId);
   const certain = docs.filter((doc) => standingOf(doc, docs) === 'Adds up');
@@ -113,72 +129,81 @@ export function App() {
         add([...event.dataTransfer.files]);
       }}
     >
-      <header>
-        <h1>Invoice Reader</h1>
-        <p>
-          Reads receipts and invoices, then checks the sums. When they agree, the reading is usually right. When they do
-          not, it shows you where to look. Files stay on this device.
-        </p>
-      </header>
-      <main className={docs.length ? 'desk' : 'desk empty'}>
-        <section className="tray" aria-label="Documents">
-          <div className="actions">
-            <button type="button" onClick={() => picker.current?.click()}>
-              Add files
-            </button>
-            <button type="button" className="second" onClick={trySamples}>
-              Try three samples
-            </button>
-          </div>
-          <input
-            ref={picker}
-            className="hidden"
-            type="file"
-            aria-label="Add photos, scans or PDFs"
-            tabIndex={-1}
-            multiple
-            accept="image/jpeg,image/png,image/webp,application/pdf"
-            onChange={(event) => {
-              add([...(event.target.files ?? [])]);
-              event.target.value = '';
-            }}
-          />
-          {notice && (
-            <p className="problem" role="alert">
-              {notice}
+      <section data-view="documents">
+        <div className="top">
+          <header className="head">
+            <h1>Documents</h1>
+            <p>
+              Reads receipts and invoices, then checks the sums. When they agree, the reading is usually right. When
+              they do not, it shows you where to look.
             </p>
-          )}
-          {docs.length ? (
-            <Queue docs={docs} current={currentId} choose={setCurrentId} remove={remove} />
-          ) : (
-            <p className="note">JPEG, PNG, WebP or PDF, up to 20 MB each. You can also drop files on this page.</p>
-          )}
-          {certain.length > 0 && (
-            <button type="button" className="second" onClick={approveAll}>
-              Approve the {certain.length} that {certain.length === 1 ? 'adds' : 'add'} up
-            </button>
-          )}
-        </section>
-        {current && isRead(current) && (
-          <Review key={current.id} doc={current} docs={docs} update={(changes) => update(current.id, changes)} />
-        )}
-        {current && !isRead(current) && (
-          <p className={current.status === 'failed' ? 'wait problem' : 'wait'} role="status">
-            {current.problem || `Reading ${current.name}. The first one takes longer, while the text reader loads.`}
+          </header>
+          <div>
+            <div className="row">
+              <button type="button" className="main" onClick={() => picker.current?.click()}>
+                Add files
+              </button>
+              {!docs.length && (
+                <button type="button" onClick={trySamples}>
+                  Try three samples
+                </button>
+              )}
+              {docs.length > 0 && (
+                <button type="button" onClick={clear}>
+                  Remove all
+                </button>
+              )}
+            </div>
+            <p className="hint">JPEG, PNG, WebP or PDF, up to 20 MB each. You can also drop files on this page.</p>
+          </div>
+        </div>
+        <input
+          ref={picker}
+          className="hidden"
+          type="file"
+          aria-label="Add photos, scans or PDFs"
+          tabIndex={-1}
+          multiple
+          accept="image/jpeg,image/png,image/webp,application/pdf"
+          onChange={(event) => {
+            add([...(event.target.files ?? [])]);
+            event.target.value = '';
+          }}
+        />
+        {notice && (
+          <p className="problem" role="alert">
+            {notice}
           </p>
         )}
-        {docs.length > 0 && <Export docs={docs} />}
-      </main>
-      <Results />
-      <footer>
-        © 2026 Mohammed Aflah. <a href="mailto:support@aflah.xyz">support@aflah.xyz</a>{' '}
-        <a href="https://github.com/Mohd-Aflah/invoice-reader">Code and method</a>
-        <p>
+        {docs.length > 0 && (
+          <div className="desk">
+            <section className="tray panel" aria-label="Documents">
+              <Queue docs={docs} current={currentId} choose={setCurrentId} remove={remove} />
+              {certain.length > 0 && (
+                <button type="button" onClick={approveAll}>
+                  Approve the {certain.length} that {certain.length === 1 ? 'adds' : 'add'} up
+                </button>
+              )}
+            </section>
+            {current && isRead(current) && (
+              <Review key={current.id} doc={current} docs={docs} update={(changes) => update(current.id, changes)} />
+            )}
+            {current && !isRead(current) && (
+              <p className={current.status === 'failed' ? 'wait note bad' : 'wait note'} role="status">
+                {current.problem || `Reading ${current.name}. The first one takes longer, while the text reader loads.`}
+              </p>
+            )}
+          </div>
+        )}
+        {!docs.length && <p className="note">No documents. Add your own or try the samples.</p>}
+        <p className="hint">
           The two sample receipts are from <a href="https://github.com/clovaai/cord">CORD</a> by Park et al., 2019,
           under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, saved in a smaller format. The
           sample invoice is made up, with one wrong sum.
         </p>
-      </footer>
+      </section>
+      <Export docs={docs} />
+      <Results />
     </div>
   );
 }

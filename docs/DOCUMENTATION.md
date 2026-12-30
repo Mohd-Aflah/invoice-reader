@@ -12,6 +12,7 @@
 | `src/read/read.ts` | The first and second look at a picture |
 | `src/read/csv.ts` | The export |
 | `src/page/` | The React page |
+| `site/` | Menu, address and chapters of the site, and `build.mjs`, which writes the documentation pages |
 | `measure/` | Reads the CORD receipts and scores the result |
 | `results/test.json` | What was found on each test receipt |
 

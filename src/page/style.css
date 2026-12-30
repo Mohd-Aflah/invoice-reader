@@ -1,121 +1,6 @@
-/* Invoice Reader. Copyright (c) 2026 Mohammed Aflah. Styled after an accountant's green ruled ledger paper. */
-:root {
-  --page: #e4eee6;
-  --rule: #b3cdb9;
-  --column: #d49a94;
-  --sheet: #fbfdfb;
-  --green: #0f5c4a;
-  --ink: #1a2a33;
-  --soft: #4c5f61;
-  --red: #b0251d;
-  --amber: #7a5200;
-  color-scheme: light;
-}
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: var(--page);
-  color: var(--ink);
-  font:
-    1rem/1.5 'Libre Franklin',
-    sans-serif;
-  font-variant-numeric: tabular-nums;
-}
-header,
-main,
-footer {
-  max-width: 88rem;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 2rem;
-  padding-top: 1.25rem;
-  padding-bottom: 1rem;
-}
-h1 {
-  margin: 0;
-  color: var(--green);
-  font-size: 1.75rem;
-  font-weight: 800;
-  line-height: 1.2;
-}
-header p {
-  flex: 1 1 24rem;
-  max-width: 48rem;
-  margin: 0;
-}
-h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.25rem;
-}
-h3 {
-  margin: 1.25rem 0 0.25rem;
-  font-size: 1rem;
-}
-a {
-  color: var(--green);
-}
-button {
-  min-height: 2.5rem;
-  padding: 0 1rem;
-  border: 1px solid var(--green);
-  border-radius: 3px;
-  background: var(--green);
-  color: #fff;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-button:hover {
-  background: #0a4437;
-}
-button.second {
-  background: transparent;
-  color: var(--green);
-}
-button.second:hover {
-  background: #d2e3d6;
-}
-button.plain,
-button.remove {
-  min-height: 2rem;
-  padding: 0 0.25rem;
-  border: 0;
-  background: none;
-  color: var(--green);
-}
-button.plain {
-  text-decoration: underline;
-}
-button.remove {
-  width: 2rem;
-  color: var(--soft);
-  font-size: 1.25rem;
-  line-height: 1;
-}
-:focus-visible {
-  outline: 3px solid #d08a00;
-  outline-offset: 1px;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-th {
-  color: var(--soft);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-align: left;
-}
-caption {
-  font-weight: 600;
-  text-align: left;
+/* What only this site needs. The frame, colours and controls are in public/kit/kit.css. Copyright (c) 2026 Mohammed Aflah. MIT Licence. */
+main {
+  max-width: none;
 }
 .hidden {
   position: absolute;
@@ -125,73 +10,77 @@ caption {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.note {
-  color: var(--soft);
-  font-size: 0.9375rem;
-}
 .problem {
   margin: 0.25rem 0;
-  color: var(--red);
+  color: var(--bad);
+  font-size: 0.9375rem;
 }
-
-/* The desk */
+.hint {
+  color: var(--soft);
+  font-size: 0.875rem;
+  margin-top: 0.75rem;
+}
+main button.remove {
+  width: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 1.25rem;
+}
+.top .head {
+  margin: 0;
+}
 .desk {
   display: grid;
-  grid-template-columns: 17rem minmax(0, 1fr) minmax(0, 26rem);
+  grid-template-columns: 16rem minmax(0, 1fr) minmax(0, 25rem);
+  gap: 1.25rem;
   align-items: start;
-  border-top: 3px double var(--green);
-  border-bottom: 3px double var(--green);
-  background: var(--sheet);
-}
-.desk.empty {
-  display: block;
-  padding-top: 2.5rem;
-  padding-bottom: 2.5rem;
-}
-.desk > section,
-.desk > .wait {
-  padding: 1rem;
 }
 .wait {
   grid-column: 2 / -1;
 }
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-.tray .actions button {
-  padding: 0 0.75rem;
-}
 
-/* Queue, ruled like a day book */
-.queue {
-  margin-bottom: 0.75rem;
+/* Documents */
+.tray {
+  padding: 0.5rem;
 }
-.queue th:nth-child(2),
+.queue thead {
+  display: none;
+}
+main .queue td {
+  padding: 0;
+  border: 0;
+}
 .queue td:nth-child(2) {
   text-align: right;
-}
-.queue tr {
-  border-bottom: 1px solid var(--rule);
+  padding-top: 0.6rem;
+  font-size: 0.875rem;
 }
 .queue .current {
-  background: #dcebdf;
+  background: var(--brand-wash);
 }
-.open {
+.queue td:first-child {
+  border-radius: 6px 0 0 6px;
+}
+main .queue .open {
+  display: block;
   width: 100%;
-  min-height: 3rem;
-  padding: 0.375rem 0.25rem;
+  padding: 0.5rem 0.6rem;
   border: 0;
   background: none;
-  color: var(--ink);
   text-align: left;
   overflow-wrap: anywhere;
-}
-.open:hover {
-  background: none;
-  text-decoration: underline;
 }
 .standing {
   display: block;
@@ -201,21 +90,23 @@ caption {
 }
 .standing.adds-up,
 .standing.approved {
-  color: var(--green);
+  color: var(--good);
 }
 .standing.needs-a-look,
 .standing.could-not-be-read {
-  color: var(--red);
+  color: var(--bad);
+}
+.tray > button {
+  width: calc(100% - 1rem);
+  margin: 0.5rem;
 }
 
-/* The document */
-.document {
-  border-inline: 1px solid var(--column);
-}
+/* The picture keeps its own white paper in both themes, so the frames on it do too. */
 .paper {
-  max-height: 74vh;
+  max-height: 76vh;
   overflow: auto;
-  background: #c9d6cc;
+  background: var(--sunken);
+  border-radius: 6px;
 }
 .sheet {
   position: relative;
@@ -227,235 +118,172 @@ caption {
   width: 100%;
 }
 .word,
-.mark {
+main .mark {
   position: absolute;
 }
 .word {
   border-bottom: 1px solid rgb(15 92 74 / 45%);
   pointer-events: none;
 }
-.mark {
+main .mark {
   min-height: 0;
   padding: 0;
-  border: 2px solid var(--green);
+  border: 2px solid #14614f;
   border-radius: 2px;
   background: rgb(15 92 74 / 10%);
 }
-.mark:hover {
+main .mark:hover:not(:disabled) {
   background: rgb(15 92 74 / 25%);
 }
-.mark.active {
-  border-color: var(--red);
+main .mark.active {
+  border-color: #b0251d;
   background: rgb(176 37 29 / 14%);
 }
 
-/* The fields, ruled like a ledger page */
-.entry {
-  display: grid;
-  grid-template-columns: 1fr;
-}
+/* Fields */
 .entry label {
+  font-weight: 400;
   color: var(--soft);
-  font-size: 0.875rem;
 }
-.entry input {
-  width: 100%;
-  min-width: 0;
+main .entry input {
   min-height: 2.25rem;
-  padding: 0 0.375rem;
-  border: 0;
-  border-bottom: 1px solid var(--rule);
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
+  padding: 0.25rem 0.5rem;
+  border-color: var(--line);
 }
-.entry input:hover {
-  background: #eef5ef;
-}
-.entry input[aria-invalid='true'] {
-  border-bottom: 2px solid var(--red);
+main .entry input[aria-invalid='true'] {
+  border-color: var(--bad);
 }
 .about {
-  margin-top: 1rem;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.5rem 1rem;
-  margin-bottom: 1rem;
+  gap: 0.5rem 0.75rem;
+  margin: 1rem 0;
 }
 .about .entry:first-child {
   grid-column: 1 / -1;
 }
+.items caption {
+  text-align: left;
+  font-weight: 660;
+  padding-bottom: 0.25rem;
+}
+main .items td {
+  padding: 0.15rem 0.35rem 0.15rem 0;
+  border: 0;
+}
+main .items thead th {
+  padding-block: 0.25rem;
+}
 .amount input {
   text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 .items th:nth-child(2) {
   text-align: right;
 }
-.items td {
-  padding: 0;
-}
 .items td:nth-child(2) {
   width: 8rem;
-  border-left: 1px solid var(--column);
 }
 .items td:nth-child(3) {
   width: 2rem;
 }
 .sums {
-  margin-top: 0.75rem;
-  padding-right: 2rem;
+  display: grid;
+  gap: 0.3rem;
+  margin: 1rem 0;
+  padding-right: 2.35rem;
 }
 .sums .entry {
-  grid-template-columns: 1fr 8rem;
+  display: grid;
+  grid-template-columns: 1fr 7.65rem;
   align-items: center;
-}
-.sums .entry input {
-  border-left: 1px solid var(--column);
+  margin-top: 0.3rem;
 }
 .sums .problem {
   grid-column: 1 / -1;
 }
 .sums .total label {
   color: var(--ink);
+  font-weight: 660;
   font-size: 1rem;
-  font-weight: 600;
 }
-.sums .total input {
-  border-top: 1px solid var(--ink);
-  border-bottom: 3px double var(--ink);
-  font-weight: 800;
+main .sums .total input {
+  border-color: var(--ink);
+  font-weight: 660;
 }
-summary {
-  padding: 0.375rem 0;
-  color: var(--green);
-  cursor: pointer;
+.fields > .main {
+  width: 100%;
 }
 .checks {
-  margin: 0 0 1rem;
   padding: 0;
+  margin: 0.5rem 0;
   list-style: none;
+  display: grid;
+  gap: 0.4rem;
 }
 .checks li {
-  padding: 0.375rem 0 0.375rem 0.75rem;
-  border-bottom: 1px solid var(--rule);
-  border-left: 4px solid var(--rule);
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  background: var(--sunken);
   font-size: 0.9375rem;
 }
 .checks .pass {
-  border-left-color: var(--green);
-}
-.checks .pass strong {
-  color: var(--green);
+  background: var(--good-wash);
 }
 .checks .fail {
-  border-left-color: var(--red);
-}
-.checks .fail strong {
-  color: var(--red);
+  background: var(--bad-wash);
 }
 .checks .ask {
-  border-left-color: #d08a00;
+  background: var(--warn-wash);
 }
-.checks .ask strong {
-  color: var(--amber);
+details summary {
+  padding: 0.35rem 0;
+  font-size: 0.9375rem;
 }
 
-/* What has been approved */
-.export {
-  grid-column: 1 / -1;
-  border-top: 1px solid var(--rule);
+/* Approved */
+[data-view='approved'] table {
+  max-width: 40rem;
 }
-.export table {
-  max-width: 34rem;
-  margin-bottom: 1rem;
-}
-.export td,
-.export th {
-  padding: 0.375rem 0.5rem 0.375rem 0;
-}
-.export td,
-.export thead th:nth-child(n + 2) {
+[data-view='approved'] :is(td, thead th:nth-child(n + 2)) {
   text-align: right;
 }
-.export .double {
-  border-top: 1px solid var(--ink);
-  border-bottom: 3px double var(--ink);
-  font-weight: 800;
+.sum {
+  font-weight: 660;
 }
-/* What was measured */
-.results {
-  max-width: 88rem;
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem 1rem;
-}
-.results > p {
-  max-width: 48rem;
-}
-.tallies {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 1rem 3rem;
-  max-width: 60rem;
-}
-.tally h3 {
-  margin-top: 0.5rem;
-}
-.tally p {
-  margin: 0.5rem 0 1rem;
-}
+
+/* Accuracy */
 .squares {
   display: flex;
   flex-wrap: wrap;
   gap: 3px;
+  margin: 0.6rem 0;
 }
 .squares i {
-  width: 1rem;
-  height: 1rem;
-  border: 1px solid var(--green);
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 2px;
+  border: 1.5px solid var(--good);
 }
 .squares .right {
-  background: var(--green);
+  background: var(--good);
 }
 .squares .wrong {
-  border-color: var(--red);
-  background: linear-gradient(45deg, transparent 43%, var(--red) 43% 57%, transparent 57%);
+  border-color: var(--bad);
+  background: linear-gradient(45deg, transparent 42%, var(--bad) 42% 58%, transparent 58%);
 }
-.scroll {
-  overflow-x: auto;
+[data-view='accuracy'] td {
+  min-width: 8rem;
 }
-.results table {
-  max-width: 60rem;
-}
-.results td,
-.results th {
-  padding: 0.5rem 1rem 0.5rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-.results tbody th {
-  color: var(--ink);
-  font-size: 1rem;
-  font-weight: 400;
-}
-.results td {
-  min-width: 6.5rem;
-}
-.results small {
+[data-view='accuracy'] small {
   display: block;
   color: var(--soft);
   font-size: 0.875rem;
 }
-footer {
-  padding-top: 1.5rem;
-  padding-bottom: 2rem;
-  font-size: 0.9375rem;
+.text {
+  max-width: 50rem;
 }
-footer p {
-  max-width: 48rem;
-  margin: 0.5rem 0 0;
-  color: var(--soft);
-}
-@media (width < 70rem) {
+@media (max-width: 84rem) {
   .desk {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
@@ -464,24 +292,17 @@ footer p {
     grid-column: 1 / -1;
   }
 }
-@media (width < 45rem) {
-  header,
-  .results,
-  footer,
-  .desk.empty {
-    padding-right: 1rem;
-    padding-left: 1rem;
-  }
-  main {
-    padding: 0;
-  }
+@media (max-width: 50rem) {
   .desk {
     grid-template-columns: minmax(0, 1fr);
   }
-  .document {
-    border-inline: 0;
-  }
   .paper {
     max-height: 60vh;
+  }
+  .panel {
+    padding: 1rem;
+  }
+  .tray {
+    padding: 0.5rem;
   }
 }

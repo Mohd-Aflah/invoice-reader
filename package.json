@@ -7,13 +7,13 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "site": "node site/build.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "measure": "node measure/run.ts"
   },
   "dependencies": {
-    "@fontsource/libre-franklin": "^6.0.1",
     "pdfjs-dist": "6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -29,7 +29,9 @@
     "@vitejs/plugin-react": "^6.4.0",
     "hyparquet": "1.35.3",
     "hyparquet-compressors": "1.1.5",
+    "marked": "^18.4.5",
     "pngjs": "7.0.0",
+    "prettier": "^3.10.3",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"

@@ -2,9 +2,13 @@
 
 Reads photos, scans and PDFs of receipts and invoices, then checks the sums. When the sums agree, the reading is usually right. When they do not, it shows where to look. Everything runs in the browser, so documents never leave the device.
 
-![Invoice Reader screenshot](docs/screenshot.png)
+![A receipt, its fields and the checks](docs/pictures/documents.png)
 
-**Live demo:** https://invoice.aflah.xyz/
+**Live:** https://invoice.aflah.xyz/ · **Documentation:** https://invoice.aflah.xyz/documentation/
+
+| An invoice whose sums do not agree, dark theme | Measured on 100 receipts | Documentation in the site |
+|---|---|---|
+| ![An invoice whose sums do not agree, dark theme](docs/pictures/documents-dark.png) | ![Measured on 100 receipts](docs/pictures/accuracy.png) | ![Documentation in the site](docs/pictures/documentation.png) |
 
 ## Features
 
@@ -18,7 +22,7 @@ Reads photos, scans and PDFs of receipts and invoices, then checks the sums. Whe
 
 ## Run it
 
-Open the [live demo](https://invoice.aflah.xyz/) and choose "Try three samples".
+Open the [live demo](https://invoice.aflah.xyz/). It opens with three samples; choose "Add files" for your own.
 
 To run it yourself, you need Node.js 22.18 or newer:
 
@@ -36,9 +40,9 @@ Then open http://localhost:5173.
 | | From the photo | Likely range | Same rules on typed words | Likely range |
 |---|---|---|---|---|
 | Total is right | 39 of 95 | 32% to 51% | 91 of 95 | 90% to 98% |
-| Subtotal is right | 16 of 65 | 16% to 36% | 57 of 65 | 77% to 94% |
+| Subtotal is right | 16 of 65 | 16% to 36% | 57 of 65 | 78% to 94% |
 | Tax is right | 11 of 41 | 16% to 42% | 39 of 41 | 84% to 99% |
-| Item prices found | 144 of 246 | 52% to 64% | 224 of 246 | 87% to 94% |
+| Item prices found | 144 of 246 | 52% to 65% | 224 of 246 | 87% to 94% |
 | Marked as adding up | 28 of 95 | 21% to 39% | 73 of 95 | 67% to 84% |
 | **Adds up, but the total is wrong** | **3 of 28** | 4% to 27% | **0 of 73** | 0% to 5% |
 
@@ -62,6 +66,8 @@ node measure/combine.ts test
 
 ## How it works
 
+![Architecture of Invoice Reader](docs/architecture.svg)
+
 1. The paper is cut out of the photo, straightened, and cleared of shadows.
 2. [Tesseract](https://github.com/tesseract-ocr/tesseract) reads the words and where they are.
 3. Words are grouped into lines. Labels such as "Total", "Tax" or "Tunai" say what each amount is.
@@ -69,8 +75,6 @@ node measure/combine.ts test
 5. The sums are checked. If they do not agree, the page is read once more at another size, and the second reading is kept only if it adds up.
 
 There is no trained model of my own and no language model. The rules are ordinary code in `src/read`, used by both the page and the measurement.
-
-More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Limits
 
@@ -84,13 +88,25 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 - Only the first 5 pages of a PDF are read, and only the first page of a scanned PDF
 - Documents and corrections are lost when the page is closed. Export first
 
+## Documentation
+
+| Page | What it answers |
+|---|---|
+| [Overview](https://invoice.aflah.xyz/documentation/overview/) | What it reads, what it checks, and the five steps from a photo to checked fields. |
+| [Run it](https://invoice.aflah.xyz/documentation/run/) | Use it here or on your own computer. |
+| [Numbers and checks](https://invoice.aflah.xyz/documentation/checks/) | How amounts are understood and what each check compares. |
+| [Results](https://invoice.aflah.xyz/documentation/results/) | 100 receipts the rules had never seen, read once. |
+| [Privacy and limits](https://invoice.aflah.xyz/documentation/limits/) | What stays on your device, and what the reader gets wrong. |
+
+The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
+
 ## Credits
 
+- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
 - Receipts: [CORD](https://github.com/clovaai/cord) by Seunghyun Park, Seung Shin, Bado Lee, Junyeop Lee, Jaeheung Surh, Minjoon Seo and Hwalsuk Lee, "CORD: A Consolidated Receipt Dataset for Post-OCR Parsing", 2019, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Two training receipts are included as samples, saved in a smaller format. [Version used](https://huggingface.co/datasets/naver-clova-ix/cord-v2/tree/7f0115a4b758a71d6473b8d085751692da2fef98)
 - [Tesseract](https://github.com/tesseract-ocr/tesseract) and [Tesseract.js](https://github.com/naptha/tesseract.js), Apache 2.0
 - [PDF.js](https://mozilla.github.io/pdf.js/) by Mozilla, Apache 2.0
 - [React](https://react.dev) and [hyparquet](https://github.com/hyparam/hyparquet), MIT
-- Typeface: Libre Franklin, SIL Open Font Licence
 - The sample invoice and its company are made up
 
 ## Support
