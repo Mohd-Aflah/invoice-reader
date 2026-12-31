@@ -36,7 +36,12 @@ export const newDoc = (id: number, file: File): Doc => ({
   approved: false,
 });
 
-export const today = () => new Date().toISOString().slice(0, 10);
+/** The day on this computer's own calendar. Early in the morning east of Greenwich, the UTC day is still yesterday. */
+export function today(): string {
+  const now = new Date();
+  const two = (part: number) => String(part).padStart(2, '0');
+  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+}
 
 export function checksFor(doc: ReadDoc, docs: Doc[]): Check[] {
   const others = docs.filter((other) => other.id !== doc.id).filter(isRead);
