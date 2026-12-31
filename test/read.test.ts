@@ -44,6 +44,35 @@ test('dates are read, and only marked unsure when day and month could be swapped
   expect(isoDate(2023, 2, 29)).toBeNull();
 });
 
+test.each(['2 Martabak 25.000', '1 Marlboro 32.000', '1 Dessert 12,50', '2 Decaf 20.000,00'])(
+  'the item line "%s" is not taken as a date',
+  (line) => expect(findDate(line)).toBeNull(),
+);
+
+test('a date with the month in words is still read when a time or a full stop follows', () => {
+  expect(findDate('15-Mar-24')).toEqual({ iso: '2024-03-15', unsure: false });
+  expect(findDate('1 sep 23 09:41')).toEqual({ iso: '2023-09-01', unsure: false });
+  expect(findDate('05 Mar 2024,10:15')).toEqual({ iso: '2024-03-05', unsure: false });
+  expect(findDate('Paid on 5 March 2024.')).toEqual({ iso: '2024-03-05', unsure: false });
+});
+
+test('a date printed under the items is found, whatever the items are called', () => {
+  const read = extract(
+    page([
+      ['Warung', 'Sari'],
+      ['2', 'Martabak', '25.000'],
+      ['1', 'Marlboro', '32.000'],
+      ['Total', '57.000'],
+      ['07', 'Agustus', '2023', '19:05'],
+    ]),
+  );
+  expect(read.items.map((item) => [item.name, item.amount.value])).toEqual([
+    ['Martabak', 25000],
+    ['Marlboro', 32000],
+  ]);
+  expect(read.date?.iso).toBe('2023-08-07');
+});
+
 test('lines are followed across a tilted page', () => {
   const tilted = (text: string, x: number, line: number): Word => {
     const y = 100 + line * 30 + x * 0.1;

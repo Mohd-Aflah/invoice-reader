@@ -58,7 +58,8 @@ export function findDate(text: string): { iso: string; unsure: boolean } | null 
   const sure = (iso: string | null) => (iso ? { iso, unsure: false } : null);
   let found = /(?<!\d)(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?!\d)/.exec(text);
   if (found) return sure(isoDate(+found[1], +found[2], +found[3]));
-  found = /(?<!\d)(\d{1,2})[\s\-/.]*([a-z]{3,9})[\s\-/.,']*(\d{4}|\d{2})(?!\d)/i.exec(text);
+  // "2 Martabak 25.000" is an item and its price, not 2 March 2025: a year does not run on into an amount.
+  found = /(?<!\d)(\d{1,2})[\s\-/.]*([a-z]{3,9})[\s\-/.,']*(\d{4}|\d{2})(?!\d|[.,]\d+(?![\d:]))/i.exec(text);
   if (found && monthNumber(found[2])) return sure(isoDate(+found[3], monthNumber(found[2]), +found[1]));
   found = /([a-z]{3,9})\.?\s*(\d{1,2}),?\s+(\d{4})(?!\d)/i.exec(text);
   if (found && monthNumber(found[1])) return sure(isoDate(+found[3], monthNumber(found[1]), +found[2]));
