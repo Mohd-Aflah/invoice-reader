@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { findDate, isoDate, looksLikeMoney, parseAmount } from '../src/read/amounts.ts';
+import { checkFigures, figuresOf } from '../src/read/checks.ts';
 import { extract } from '../src/read/extract.ts';
 import { almostSame, currencyOf, roleOf } from '../src/read/labels.ts';
 import { groupLines, splitLine, tiltOf } from '../src/read/lines.ts';
@@ -143,6 +144,28 @@ test('a whole receipt is read into fields, each with its place on the page', () 
   ]);
   const { x0, y0 } = words.find((w) => w.text === '38.500')!;
   expect(read.total?.box).toMatchObject({ x0, y0 });
+});
+
+test('a discount and a service charge are read from their own lines, and the total is built from all of them', () => {
+  const read = extract(
+    page([
+      ['Warung', 'Sari'],
+      ['2026-11-12', '19:05'],
+      ['2', 'Nasi', '50.000'],
+      ['1', 'Teh', '8.000'],
+      ['Subtotal', '58.000'],
+      ['Discount', '-5.800'],
+      ['Service', '5%', '2.610'],
+      ['PB1', '10%', '5.481'],
+      ['Total', '60.291'],
+    ]),
+  );
+  expect([read.subtotal, read.discount, read.service, read.tax, read.total].map((m) => m?.value)).toEqual([
+    58000, -5800, 2610, 5481, 60291,
+  ]);
+  expect(read.items.map((item) => item.amount.value)).toEqual([50000, 8000]);
+  const sums = Object.fromEntries(checkFigures(figuresOf(read)).map((check) => [check.id, check.result]));
+  expect(sums).toEqual({ items: 'pass', total: 'pass', paid: 'unknown' });
 });
 
 test('of two totals, the one the sums support is kept', () => {

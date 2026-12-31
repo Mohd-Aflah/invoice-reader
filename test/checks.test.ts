@@ -70,6 +70,18 @@ test('rounding is allowed for, a wrong digit is not', () => {
   expect(results({ subtotal: 10.1, tax: 1.01, total: 11.21 }).total).toBe('fail');
 });
 
+test('a sum that fails says which numbers disagree, whole amounts without cents and the others with two', () => {
+  const says = (figures: Partial<Figures>) =>
+    Object.fromEntries(checkFigures({ ...none, ...figures }).map((check) => [check.id, check.says]));
+  expect(says({ items: [30000], subtotal: 35000 }).items).toBe(
+    'The items add up to 30,000, but the subtotal is 35,000.',
+  );
+  expect(says({ subtotal: 1250, tax: 62.5, total: 1300 }).total).toBe(
+    'The subtotal, tax, service and discount give 1,312.50, not 1,300.',
+  );
+  expect(says({ paid: 10, change: 3.5, total: 6.8 }).paid).toBe('Paid minus change is 6.50, but the total is 6.80.');
+});
+
 test('a document adds up when a sum confirms the total and none contradicts it', () => {
   const verdict = (figures: Partial<Figures>) => addsUp(checkFigures({ ...none, ...figures }));
   expect(verdict({ subtotal: 100, tax: 10, total: 110 })).toBe(true);
@@ -87,6 +99,12 @@ test('dates are checked against today', () => {
     ask: true,
   });
   expect(checkOf('date', reading({ date: null })).result).toBe('unknown');
+});
+
+test('a receipt dated today is possible, one dated tomorrow is not', () => {
+  const dated = (iso: string) => checkOf('date', reading({ date: { iso, unsure: false } })).result;
+  expect(dated(TODAY)).toBe('pass');
+  expect(dated('2026-12-31')).toBe('fail');
 });
 
 test('a copy is found, and a second photo with another shop text is left to a person', () => {
